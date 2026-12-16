@@ -30,6 +30,13 @@ $$
 
 主等式对本原递归呈示和较宽的递归呈示均成立。[`ca_threshold`](lean/ZThree/AllLevels.lean#L26) 还证明了对每个外部自然数 $r$，存在一份固定的本原递归程序，序型恰为 $|T_r|_{\mathrm{WO}}$，$T_k$ 能证明它良序当且仅当 $r<k$。这是对程序的存在性断言。真实序型相同的两份给定程序可以有不同的可证性。
 
+## 证明导读
+
+- [主等式与严格初段谱](z3-next/equality.md)说明上界与下界如何合并，另有[逐级纸面稿](paper/proof.zh-CN.md)。论文稿和形式化实现的差别见[上界修订](main-next/upper.md)。
+- [下界的几何构造](main-next/lower.md)、[上界的有限反驳](main-next/force.md)和[双重定义概括](z3-next/double.md)分别给出具体模块和证明路径。
+- [可数良序递归](gap-next/weak.md)和全体可数序数递归的[下界](main-next/fixed.md)、[上界](z3-next/strong.md)解释了两种时钟的差别。[严格区间](gap-next/upper.md)给出区分两者的程序。
+- [1-Y 的整体序型](y-next/02.md)与[整数点](y-next/integer.md)使用不同的操作下标。[有限块](gap-next/integers.md)说明开放截断与统一有界版本的差别。
+
 ## 复验
 
 使用 Python 3.10 或更高版本、Git、curl 和 Lean 4.33.1。第一次运行从固定提交取得外部源码，在仓库根目录执行下列命令。
