@@ -162,6 +162,9 @@ def main():
         if m in modules:
             subprocess.run([sys.executable,"-B",str(BASE.parent/script),"--check",
                             str(iblp),str(files[m])],check=True)
+    if "YNext.TicketRowLedger" in modules:
+        subprocess.run([sys.executable,"-B",str(BASE.parent/"y-next/tickets.py"),
+                        str(pto),"--check","--output",str(BASE/"YNext")],check=True)
     selected=sha256()
     for m in sorted(modules):
         selected.update(m.encode()+b"\0"+sha256(files[m].read_bytes()).digest())

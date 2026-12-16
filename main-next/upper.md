@@ -3,7 +3,7 @@
 [JointNext/Upper.lean](../lean/JointNext/Upper.lean) 已给出不带下界、几何操作或模型存在性假设的 Lean 定理。令 $D=030$， $T_r=\Pi^2_r\text{-}\mathsf{CA}_0$，$m=r-1$。正级接受数、数集、族参数，前束的首块为族全称，允许空块，低型矩阵中允许数和数集量词。概括有数集、族两种输出。沿用数集归纳，不加选择。实际演算见 [ThreeSort/Tower](../lean/ThreeSort/Tower.lean) 和 [ThreeSort/Arithmetic](../lean/ThreeSort/Arithmetic.lean)。
 
 对每个 $r\ge1$ 及每个允许的真实良序表示 $P$，
-\[
+$$
  T_r\vdash{\rm WO}(P)\ \Longrightarrow\
  {\rm ot}(P)<R({\rm op}(D,r+1)),\qquad
  Z_3\vdash{\rm WO}(P)\ \Longrightarrow\ {\rm ot}(P)<R(D).

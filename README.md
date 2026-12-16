@@ -30,12 +30,32 @@ $$
 
 主等式对本原递归呈示和较宽的递归呈示均成立。[`ca_threshold`](lean/ZThree/AllLevels.lean#L26) 还证明了对每个外部自然数 $r$，存在一份固定的本原递归程序，序型恰为 $|T_r|_{\mathrm{WO}}$，$T_k$ 能证明它良序当且仅当 $r<k$。这是对程序的存在性断言。真实序型相同的两份给定程序可以有不同的可证性。
 
+## KP 与实数间隙
+
+令 $K=\mathsf{KP}_\omega+\exists\omega_1$，$Y_\omega$ 为上游弱 $\omega$-Y 的序型。记 $A_0$ 为沿任意已有实数子域上的良序作低型递归的理论。这比固定全体可数序数的通常顺序更强。[Location](lean/KPLevels/Location.lean) 证明
+
+$$
+  R(02)=|S_0|_{\mathrm{WO}} < Y_\omega,\qquad
+  R(030111)\le Y_\omega\le |K|_{\mathrm{WO}},\qquad
+  Y_\omega\le |A_0|_{\mathrm{WO}}\le R(0302).
+$$
+
+[自然数上的分离](main-next/separation.md)解释了为什么 $K$ 加带参 $\Sigma_1$ 分离保持每一份递归程序的良序可证性，以及严格两块前束的互补定义怎样用于排名。[KP 与实数域递归](z3-next/kp.md)给出正式语法和相应的模型构造。此快照没有确定 $K$ 与 $A_0$ 的相对大小，也没有断言 $R(030111)=Y_\omega$。
+
+对 $n\ge 2$，开放版本 $O_n$ 处在相邻两个整数点之间。用 $C_{n-2}$ 表示仅要求一份固定短时钟历史的版本，则
+$$
+ \rho_{1\text{-Y}}(1,n+1) < |C_{n-2}|_{\mathrm{WO}}
+ < |O_n|_{\mathrm{WO}} < R(02[n])=\rho_{1\text{-Y}}(1,n+2).
+$$
+见[短时钟比较](gap-next/short-clock.md)和[有限块证明](gap-next/integers.md)。这些比较采用明确的内部公理。对弱递归所对应的具体词，见[已证的严格下界](gap-next/five.md)。
+
 ## 证明导读
 
 - [主等式与严格初段谱](z3-next/equality.md)说明上界与下界如何合并，另有[逐级纸面稿](paper/proof.zh-CN.md)。论文稿和形式化实现的差别见[上界修订](main-next/upper.md)。
 - [下界的几何构造](main-next/lower.md)、[上界的有限反驳](main-next/force.md)和[双重定义概括](z3-next/double.md)分别给出具体模块和证明路径。
 - [可数良序递归](gap-next/weak.md)和全体可数序数递归的[下界](main-next/fixed.md)、[上界](z3-next/strong.md)解释了两种时钟的差别。[严格区间](gap-next/upper.md)给出区分两者的程序。
 - [1-Y 的整体序型](y-next/02.md)与[整数点](y-next/integer.md)使用不同的操作下标。[有限块](gap-next/integers.md)说明开放截断与统一有界版本的差别。
+- [弱 $\omega$-Y 的上界](y-next/siblings.md)与[有限树表示](y-next/trees.md)记录多维情形已完成的步骤。
 
 ## 复验
 
@@ -54,7 +74,14 @@ python3 verify.py --pto .external/pto --iblp .external/IBLP030.lean --jobs 4 --w
 
 只检查三阶主定理时，在最后一条命令后追加 `--module ZThree.AllLevels`。多次使用 `--module` 可合并若干目标。`python3 verify.py --audit` 只核对本地 Lean 源码与记录的模块清单、摘要。`python3 verify.py --list` 可列出本地依赖。
 
-[核验日志](checks/fixed-clock.log)和[入口清单](checks/fixed-clock.modules)对应同一份快照。本地 1,960 个模块从空目录重编，第二轮重放计入指定的上游依赖，共 4,105 个模块、97,329 个不同声明。重放器报告 376 个 `unsafe` 或 `partial` 运行时辅助项不参与内核重放。数学库及 Lean 基础环境在重放范围之外。主定理的 `#print axioms` 只列出 `propext`、`Classical.choice`、`Quot.sound`。
+当前[联合重放日志](checks/github-research.log)及[模块入口](checks/github-research.modules)对应同一快照。先从空目录重编本地源码，再把指定的上游模块一并交给内核重放。两轮结果如下。
+
+| 范围 | 模块 | 不同声明 | 跳过的运行时辅助项 |
+|---|---:|---:|---:|
+| 本地 | 2,356 | 48,730 | 149 |
+| 含指定上游 | 4,501 | 103,334 | 385 |
+
+跳过的条目由重放器标记为 `unsafe` 或 `partial`。数学库和 Lean 基础环境不在重放清单中。主定理的 `#print axioms` 只列出 `propext`、`Classical.choice`、`Quot.sound`。日志中抽取脚本的绝对路径已改为相对路径。若需比对首批计算，可执行 `python3 verify.py --audit fixed-clock`，记录见[首批日志](checks/fixed-clock.log)。
 
 ## 上游与来源
 
